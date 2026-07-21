@@ -1,0 +1,1 @@
+export default function HomePage(){return <main className='shell'><section className='hero'><p className='eyebrow'>ATLAS GENESIS · COMMIT #1</p><h1>Botmatic</h1><h2>The AI Operating System for Modern Organizations.</h2><p>Africa First. World Class. Global Ready.</p></section></main>}

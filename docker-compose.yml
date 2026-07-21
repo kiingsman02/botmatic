@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: botmatic-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: botmatic
+      POSTGRES_PASSWORD: botmatic
+      POSTGRES_DB: botmatic
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - botmatic_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U botmatic -d botmatic"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: botmatic-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - botmatic_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  botmatic_postgres_data:
+  botmatic_redis_data:
