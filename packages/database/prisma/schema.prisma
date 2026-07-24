@@ -20,6 +20,13 @@ enum MembershipStatus {
   SUSPENDED
 }
 
+enum OrganizationRole {
+  OWNER
+  ADMIN
+  MEMBER
+  VIEWER
+}
+
 model User {
   id            String     @id @default(cuid())
   email         String     @unique
@@ -72,7 +79,7 @@ model Membership {
   id             String           @id @default(cuid())
   userId         String
   organizationId String
-  role           String           @default("OWNER")
+  role           OrganizationRole @default(OWNER)
   status         MembershipStatus @default(ACTIVE)
 
   user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
