@@ -38,3 +38,6 @@ Thumbs.db
 # Local tooling
 *.swp
 *.swo
+
+# TypeScript incremental build cache
+*.tsbuildinfo
