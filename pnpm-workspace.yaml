@@ -21,3 +21,7 @@ overrides:
   'next@15.5.29>sharp': '0.35.5'
   'next@15.5.29>postcss': '8.5.23'
   'postcss@8.5.23>source-map-js': '1.2.2'
+
+  # Prisma security remediation
+  '@prisma/config@6.19.3>deepmerge-ts': '8.0.0'
+  '@prisma/config@6.19.3>effect': '3.22.1'
