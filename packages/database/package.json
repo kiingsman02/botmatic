@@ -3,17 +3,20 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "prisma:generate": "node --env-file=../../.env ./node_modules/prisma/build/index.js generate",
-    "prisma:migrate": "node --env-file=../../.env ./node_modules/prisma/build/index.js migrate dev",
-    "prisma:studio": "node --env-file=../../.env ./node_modules/prisma/build/index.js studio",
-    "prisma:validate": "node --env-file=../../.env ./node_modules/prisma/build/index.js validate",
-    "prisma:deploy": "node --env-file=../../.env ./node_modules/prisma/build/index.js migrate deploy",
-    "prisma:status": "node --env-file=../../.env ./node_modules/prisma/build/index.js migrate status"
+    "prisma:generate": "node --env-file-if-exists=../../.env ./node_modules/prisma/build/index.js generate",
+    "prisma:migrate": "node --env-file-if-exists=../../.env ./node_modules/prisma/build/index.js migrate dev",
+    "prisma:studio": "node --env-file-if-exists=../../.env ./node_modules/prisma/build/index.js studio",
+    "prisma:validate": "node --env-file-if-exists=../../.env ./node_modules/prisma/build/index.js validate",
+    "prisma:deploy": "node --env-file-if-exists=../../.env ./node_modules/prisma/build/index.js migrate deploy",
+    "prisma:status": "node --env-file-if-exists=../../.env ./node_modules/prisma/build/index.js migrate status",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@prisma/client": "^6.15.0"
   },
   "devDependencies": {
-    "prisma": "^6.15.0"
+    "@types/node": "24.13.3",
+    "prisma": "^6.15.0",
+    "typescript": "5.9.3"
   }
 }
