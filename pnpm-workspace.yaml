@@ -16,3 +16,8 @@ overrides:
   'express@5.2.1>body-parser': '2.4.0'
   'express@5.2.1>qs': '6.16.1'
   'body-parser@2.4.0>qs': '6.16.1'
+
+  # Frontend security remediation
+  'next@15.5.29>sharp': '0.35.5'
+  'next@15.5.29>postcss': '8.5.23'
+  'postcss@8.5.23>source-map-js': '1.2.2'
