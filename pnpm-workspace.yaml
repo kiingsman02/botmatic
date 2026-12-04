@@ -6,35 +6,35 @@ ignoredBuiltDependencies:
   - sharp
 
 onlyBuiltDependencies:
-  - '@prisma/client'
-  - '@prisma/engines'
+  - "@prisma/client"
+  - "@prisma/engines"
   - prisma
 
 # Security remediation overrides
 overrides:
-  'express@5.2.1>proxy-addr': '2.0.8'
-  'express@5.2.1>body-parser': '2.4.0'
-  'express@5.2.1>qs': '6.16.1'
-  'body-parser@2.4.0>qs': '6.16.1'
+  "express@5.2.1>proxy-addr": "2.0.8"
+  "express@5.2.1>body-parser": "2.4.0"
+  "express@5.2.1>qs": "6.16.1"
+  "body-parser@2.4.0>qs": "6.16.1"
 
   # Frontend security remediation
-  'next@15.5.29>sharp': '0.35.5'
-  'next@15.5.29>postcss': '8.5.23'
-  'postcss@8.5.23>source-map-js': '1.2.2'
+  "next@15.5.29>sharp": "0.35.5"
+  "next@15.5.29>postcss": "8.5.23"
+  "postcss@8.5.23>source-map-js": "1.2.2"
 
   # Prisma security remediation
-  '@prisma/config@6.19.3>deepmerge-ts': '8.0.0'
-  '@prisma/config@6.19.3>effect': '3.22.1'
+  "@prisma/config@6.19.3>deepmerge-ts": "8.0.0"
+  "@prisma/config@6.19.3>effect": "3.22.1"
 
   # Development toolchain security remediation
-  'ajv@8.18.0>fast-uri': '3.1.9'
-  'ajv@8.20.0>fast-uri': '3.1.9'
-  'minimatch@3.1.5>brace-expansion': '1.1.21'
+  "ajv@8.18.0>fast-uri": "3.1.9"
+  "ajv@8.20.0>fast-uri": "3.1.9"
+  "minimatch@3.1.5>brace-expansion": "1.1.21"
 
   # Final development security remediation
-  '@nestjs/cli@11.0.24>glob': '14.0.6'
-  'glob@14.0.6>minimatch': '11.0.8'
+  "@nestjs/cli@11.0.24>glob": "14.0.6"
+  "glob@14.0.6>minimatch": "11.0.8"
 
   # December 2026 development security remediation
-  '@typescript-eslint/typescript-estree@8.74.0>minimatch': '11.0.8'
-  'terser-webpack-plugin@5.6.1>terser': '5.51.3'
+  "@typescript-eslint/typescript-estree@8.74.0>minimatch": "11.0.8"
+  "terser-webpack-plugin@5.6.1>terser": "5.51.3"

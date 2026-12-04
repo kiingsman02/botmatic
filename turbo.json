@@ -6,28 +6,16 @@
       "persistent": true
     },
     "build": {
-      "dependsOn": [
-        "^build"
-      ],
-      "outputs": [
-        ".next/**",
-        "dist/**"
-      ]
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "dist/**"]
     },
     "lint": {
-      "dependsOn": [
-        "^lint"
-      ],
+      "dependsOn": ["^lint"],
       "outputs": []
     },
     "typecheck": {
-      "dependsOn": [
-        "^typecheck"
-      ]
+      "dependsOn": ["^typecheck"]
     }
   },
-  "globalDependencies": [
-    "packages/config/tsconfig*.json",
-    "eslint.config.mjs"
-  ]
+  "globalDependencies": ["packages/config/tsconfig*.json", "eslint.config.mjs"]
 }

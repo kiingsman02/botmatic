@@ -26,10 +26,7 @@ export default [
     ],
   },
 
-  ...compat.extends(
-    "next/core-web-vitals",
-    "next/typescript",
-  ),
+  ...compat.extends("next/core-web-vitals", "next/typescript"),
 
   {
     files: ["**/*.{ts,tsx}"],
@@ -43,7 +40,7 @@ export default [
     rules: {
       "no-debugger": "error",
       "prefer-const": "error",
-      "eqeqeq": ["error", "always"],
+      eqeqeq: ["error", "always"],
       "@typescript-eslint/no-explicit-any": "error",
 
       "@typescript-eslint/no-unused-vars": [

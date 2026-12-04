@@ -10,7 +10,10 @@
     "typecheck": "turbo typecheck",
     "db:generate": "pnpm --filter @botmatic/database prisma:generate",
     "db:migrate": "pnpm --filter @botmatic/database prisma:migrate",
-    "db:studio": "pnpm --filter @botmatic/database prisma:studio"
+    "db:studio": "pnpm --filter @botmatic/database prisma:studio",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,js,jsx,mjs,json,css}\" \"packages/**/*.{ts,tsx,js,mjs,json}\" \"*.{json,mjs,yaml,yml}\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,tsx,js,jsx,mjs,json,css}\" \"packages/**/*.{ts,tsx,js,mjs,json}\" \"*.{json,mjs,yaml,yml}\"",
+    "lint:fix": "pnpm -r run lint:fix"
   },
   "devDependencies": {
     "@eslint/eslintrc": "3.3.7",

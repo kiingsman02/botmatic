@@ -18,15 +18,9 @@ export default tseslint.config(
   },
 
   {
-    files: [
-      "apps/api/src/**/*.ts",
-      "packages/database/src/**/*.ts",
-    ],
+    files: ["apps/api/src/**/*.ts", "packages/database/src/**/*.ts"],
 
-    extends: [
-      js.configs.recommended,
-      ...tseslint.configs.recommended,
-    ],
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
 
     languageOptions: {
       ecmaVersion: "latest",
@@ -39,7 +33,7 @@ export default tseslint.config(
       "no-debugger": "error",
       "no-var": "error",
       "prefer-const": "error",
-      "eqeqeq": ["error", "always"],
+      eqeqeq: ["error", "always"],
 
       "@typescript-eslint/no-explicit-any": "error",
 
