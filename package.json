@@ -1,1 +1,26 @@
-{"name":"botmatic","private":true,"version":"0.1.0","packageManager":"pnpm@10.15.0","scripts":{"dev":"turbo dev","build":"turbo build","lint":"turbo lint","typecheck":"turbo typecheck","db:generate":"pnpm --filter @botmatic/database prisma:generate","db:migrate":"pnpm --filter @botmatic/database prisma:migrate","db:studio":"pnpm --filter @botmatic/database prisma:studio"},"devDependencies":{"turbo":"^2.5.6"}}
+{
+  "name": "botmatic",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "db:generate": "pnpm --filter @botmatic/database prisma:generate",
+    "db:migrate": "pnpm --filter @botmatic/database prisma:migrate",
+    "db:studio": "pnpm --filter @botmatic/database prisma:studio"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "3.3.7",
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "10.1.9",
+    "globals": "16.5.0",
+    "prettier": "3.10.1",
+    "turbo": "^2.5.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}
