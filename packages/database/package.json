@@ -9,7 +9,9 @@
     "prisma:validate": "node --env-file-if-exists=../../.env ./node_modules/prisma/build/index.js validate",
     "prisma:deploy": "node --env-file-if-exists=../../.env ./node_modules/prisma/build/index.js migrate deploy",
     "prisma:status": "node --env-file-if-exists=../../.env ./node_modules/prisma/build/index.js migrate status",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "cd ../.. && eslint packages/database/src --max-warnings=0",
+    "lint:fix": "cd ../.. && eslint packages/database/src --fix --max-warnings=0"
   },
   "dependencies": {
     "@prisma/client": "^6.15.0"
