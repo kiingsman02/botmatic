@@ -15,6 +15,18 @@
     },
     "typecheck": {
       "dependsOn": ["^typecheck"]
+    },
+    "test": {
+      "cache": false,
+      "outputs": []
+    },
+    "test:e2e": {
+      "cache": false,
+      "outputs": []
+    },
+    "test:cov": {
+      "cache": false,
+      "outputs": ["coverage/**"]
     }
   },
   "globalDependencies": ["packages/config/tsconfig*.json", "eslint.config.mjs"]

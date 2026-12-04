@@ -18,7 +18,7 @@ export default tseslint.config(
   },
 
   {
-    files: ["apps/api/src/**/*.ts", "packages/database/src/**/*.ts"],
+    files: ["apps/api/src/**/*.ts", "apps/api/test/**/*.ts", "packages/database/src/**/*.ts"],
 
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
 
@@ -62,6 +62,16 @@ export default tseslint.config(
     rules: {
       // TypeScript global declarations require var.
       "no-var": "off",
+    },
+  },
+
+  {
+    files: ["apps/api/src/**/*.spec.ts", "apps/api/test/**/*.ts"],
+
+    languageOptions: {
+      globals: {
+        ...globals.jest,
+      },
     },
   },
 

@@ -11,9 +11,13 @@
     "db:generate": "pnpm --filter @botmatic/database prisma:generate",
     "db:migrate": "pnpm --filter @botmatic/database prisma:migrate",
     "db:studio": "pnpm --filter @botmatic/database prisma:studio",
-    "format": "prettier --write \"apps/**/*.{ts,tsx,js,jsx,mjs,json,css}\" \"packages/**/*.{ts,tsx,js,mjs,json}\" \"*.{json,mjs,yaml,yml}\"",
-    "format:check": "prettier --check \"apps/**/*.{ts,tsx,js,jsx,mjs,json,css}\" \"packages/**/*.{ts,tsx,js,mjs,json}\" \"*.{json,mjs,yaml,yml}\"",
-    "lint:fix": "pnpm -r run lint:fix"
+    "format": "prettier --write \"apps/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css}\" \"packages/**/*.{ts,tsx,js,mjs,cjs,json}\" \"*.{json,mjs,cjs,yaml,yml}\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css}\" \"packages/**/*.{ts,tsx,js,mjs,cjs,json}\" \"*.{json,mjs,cjs,yaml,yml}\"",
+    "lint:fix": "pnpm -r run lint:fix",
+    "test": "turbo test",
+    "test:e2e": "turbo test:e2e",
+    "test:cov": "turbo test:cov",
+    "test:all": "pnpm run test:cov && pnpm run test:e2e"
   },
   "devDependencies": {
     "@eslint/eslintrc": "3.3.7",
