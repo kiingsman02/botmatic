@@ -41,3 +41,8 @@ Thumbs.db
 
 # TypeScript incremental build cache
 *.tsbuildinfo
+
+# Playwright generated testing artifacts
+playwright-report/
+test-results/
+playwright/.cache/

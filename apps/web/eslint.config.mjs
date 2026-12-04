@@ -21,6 +21,8 @@ export default [
       "**/out/**",
       "**/dist/**",
       "**/coverage/**",
+      "**/playwright-report/**",
+      "**/test-results/**",
       "**/next-env.d.ts",
       "**/*.tsbuildinfo",
     ],
@@ -29,7 +31,7 @@ export default [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 
   {
-    files: ["**/*.{ts,tsx}"],
+    files: ["**/*.{ts,tsx,mts}"],
 
     settings: {
       next: {

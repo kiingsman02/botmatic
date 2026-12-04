@@ -27,6 +27,12 @@
     "test:cov": {
       "cache": false,
       "outputs": ["coverage/**"]
+    },
+    "test:browser": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "outputs": [],
+      "passThroughEnv": ["CI", "PLAYWRIGHT_BROWSERS_PATH"]
     }
   },
   "globalDependencies": ["packages/config/tsconfig*.json", "eslint.config.mjs"]

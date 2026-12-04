@@ -6,8 +6,16 @@
     "dev": "next dev",
     "build": "next build",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint app --max-warnings=0",
-    "lint:fix": "eslint app --fix --max-warnings=0"
+    "lint": "eslint app test vitest.config.mts playwright.config.mts --max-warnings=0",
+    "lint:fix": "eslint app test vitest.config.mts playwright.config.mts --fix --max-warnings=0",
+    "test": "vitest run --config vitest.config.mts",
+    "test:watch": "vitest --config vitest.config.mts",
+    "test:cov": "vitest run --config vitest.config.mts --coverage",
+    "start": "next start",
+    "start:test": "next start --hostname 127.0.0.1 --port 3100",
+    "test:browser": "playwright test --config playwright.config.mts",
+    "test:browser:headed": "playwright test --config playwright.config.mts --headed",
+    "test:browser:report": "playwright show-report playwright-report"
   },
   "dependencies": {
     "next": "15.5.29",
@@ -15,10 +23,19 @@
     "react-dom": "19.1.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.14",
     "@types/node": "^24.3.0",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint-config-next": "15.5.29",
-    "typescript": "^5.9.2"
+    "jsdom": "31.0.1",
+    "typescript": "^5.9.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
   }
 }

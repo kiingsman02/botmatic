@@ -30,3 +30,6 @@ packages/database/prisma/migrations/
 
 # Version control
 .git/
+
+**/playwright-report/**
+**/test-results/**
