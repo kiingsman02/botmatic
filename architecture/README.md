@@ -1,38 +1,20 @@
 # Botmatic Architecture
 
-
-
 This directory contains the long-term architectural knowledge of the Botmatic platform.
-
-
 
 Architecture is treated as a first-class engineering artifact.
 
-
-
 ---
-
-
 
 ## Directory Structure
 
-
-
 ### decisions/
-
-
 
 Architecture Decision Records (ADRs).
 
-
-
 Contains decisions that establish or change significant technical or architectural direction.
 
-
-
 Examples:
-
-
 
 - Modular Monolith
 
@@ -46,27 +28,15 @@ Examples:
 
 - Service extraction
 
-
-
 ---
-
-
 
 ### domains/
 
-
-
 Domain architecture.
-
-
 
 Contains documentation describing Botmatic business and platform domains, their responsibilities, boundaries, relationships, and ownership.
 
-
-
 Examples:
-
-
 
 - Identity
 
@@ -96,23 +66,13 @@ Examples:
 
 - Developer Platform
 
-
-
 ---
-
-
 
 ### diagrams/
 
-
-
 System and domain diagrams.
 
-
-
 Contains visual representations of:
-
-
 
 - System architecture
 
@@ -130,27 +90,15 @@ Contains visual representations of:
 
 - Infrastructure topology
 
-
-
 Diagrams must have a corresponding written explanation where necessary.
-
-
 
 ---
 
-
-
 ### standards/
-
-
 
 Engineering standards that apply across the platform.
 
-
-
 Examples:
-
-
 
 - API standards
 
@@ -172,23 +120,13 @@ Examples:
 
 - Documentation
 
-
-
 ---
-
-
 
 ### records/
 
-
-
 Permanent architectural records that do not fit naturally into ADRs or standards.
 
-
-
 Examples:
-
-
 
 - Architecture reviews
 
@@ -200,19 +138,11 @@ Examples:
 
 - Historical architecture snapshots
 
-
-
 ---
-
-
 
 ## Architecture Principles
 
-
-
 Botmatic follows these principles:
-
-
 
 1. Architecture before features.
 
@@ -234,27 +164,15 @@ Botmatic follows these principles:
 
 10. Architecture evolves deliberately, not accidentally.
 
-
-
 ---
-
-
 
 ## Source of Truth
 
-
-
 The architecture documentation is the source of truth for major technical decisions.
-
-
 
 When implementation and architecture disagree, the discrepancy must be investigated rather than silently ignored.
 
-
-
 Architectural changes should normally be accompanied by:
-
-
 
 - documentation updates
 
@@ -266,15 +184,9 @@ Architectural changes should normally be accompanied by:
 
 - a clear Git commit
 
-
-
 ---
 
-
-
 ## Status
-
-
 
 **Architecture Version:** 1.0
 

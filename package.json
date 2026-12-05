@@ -11,14 +11,15 @@
     "db:generate": "pnpm --filter @botmatic/database prisma:generate",
     "db:migrate": "pnpm --filter @botmatic/database prisma:migrate",
     "db:studio": "pnpm --filter @botmatic/database prisma:studio",
-    "format": "prettier --write \"apps/**/*.{ts,tsx,mts,js,jsx,mjs,cjs,json,css}\" \"packages/**/*.{ts,tsx,js,mjs,cjs,json}\" \"*.{json,mjs,cjs,yaml,yml}\"",
-    "format:check": "prettier --check \"apps/**/*.{ts,tsx,mts,js,jsx,mjs,cjs,json,css}\" \"packages/**/*.{ts,tsx,js,mjs,cjs,json}\" \"*.{json,mjs,cjs,yaml,yml}\"",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,mts,js,jsx,mjs,cjs,json,css}\" \"packages/**/*.{ts,tsx,js,mjs,cjs,json}\" \"*.{json,mjs,cjs,yaml,yml}\" \"scripts/**/*.{js,mjs,cjs,ts,mts,cts}\" \"architecture/**/*.md\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,tsx,mts,js,jsx,mjs,cjs,json,css}\" \"packages/**/*.{ts,tsx,js,mjs,cjs,json}\" \"*.{json,mjs,cjs,yaml,yml}\" \"scripts/**/*.{js,mjs,cjs,ts,mts,cts}\" \"architecture/**/*.md\"",
     "lint:fix": "pnpm -r run lint:fix",
     "test": "turbo test",
     "test:e2e": "turbo test:e2e",
     "test:cov": "turbo test:cov",
     "test:all": "pnpm run test:cov && pnpm run test:e2e && pnpm run test:browser",
-    "test:browser": "turbo test:browser"
+    "test:browser": "turbo test:browser",
+    "verify:runtime": "node scripts/verify-runtime.mjs"
   },
   "devDependencies": {
     "@eslint/eslintrc": "3.3.7",
@@ -30,5 +31,9 @@
     "turbo": "^2.5.6",
     "typescript": "5.9.3",
     "typescript-eslint": "8.74.0"
+  },
+  "engines": {
+    "node": ">=24.15.0 <25",
+    "pnpm": "10.15.0"
   }
 }
