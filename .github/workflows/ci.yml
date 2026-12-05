@@ -1,0 +1,138 @@
+name: Botmatic CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - "engineering/**"
+      - "integration/**"
+  pull_request:
+    branches:
+      - main
+      - develop
+      - "engineering/**"
+      - "integration/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Engineering Quality Gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    env:
+      CI: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+      TURBO_TELEMETRY_DISABLED: "1"
+      DATABASE_URL: "postgresql://botmatic_ci:botmatic_ci_only@127.0.0.1:5432/botmatic_ci?schema=public"
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: botmatic_ci
+          POSTGRES_PASSWORD: botmatic_ci_only
+          POSTGRES_DB: botmatic_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U botmatic_ci -d botmatic_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Verify runtime
+        run: pnpm verify:runtime
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --lockfile-only=false
+
+      - name: Audit production dependencies
+        run: pnpm audit --prod
+
+      - name: Audit all dependencies
+        run: pnpm audit
+
+      - name: Validate Prisma schema
+        run: pnpm --filter @botmatic/database prisma:validate
+
+      - name: Generate Prisma Client
+        run: pnpm db:generate
+
+      - name: Deploy database migrations
+        run: pnpm --filter @botmatic/database prisma:deploy
+
+      - name: Verify database migration status
+        run: pnpm --filter @botmatic/database prisma:status
+
+      - name: Verify formatting
+        run: pnpm format:check
+
+      - name: Verify linting
+        run: pnpm lint --force
+
+      - name: Run unit tests and coverage gates
+        run: pnpm test:cov
+
+      - name: Run backend HTTP tests
+        run: pnpm test:e2e
+
+      - name: Build production applications
+        run: pnpm build --force
+
+      - name: Verify TypeScript
+        run: pnpm typecheck --force
+
+      - name: Install Chromium
+        run: pnpm --filter @botmatic/web exec playwright install --with-deps chromium
+
+      - name: Run production browser tests
+        run: pnpm --filter @botmatic/web run test:browser
+
+      - name: Upload coverage reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: coverage-reports
+          path: |
+            apps/api/coverage/
+            apps/web/coverage/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload browser failure diagnostics
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: browser-failure-diagnostics
+          path: |
+            apps/web/playwright-report/
+            apps/web/test-results/
+          retention-days: 7
+          if-no-files-found: ignore

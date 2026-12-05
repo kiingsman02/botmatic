@@ -8,6 +8,7 @@ export default defineConfig({
   fullyParallel: false,
 
   forbidOnly: Boolean(process.env.CI),
+  failOnFlakyTests: Boolean(process.env.CI),
 
   retries: process.env.CI ? 1 : 0,
 
