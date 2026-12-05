@@ -33,17 +33,17 @@ overrides:
 
   # Final development security remediation
   "@nestjs/cli@11.0.24>glob": "14.0.6"
-  "glob@14.0.6>minimatch": "11.0.8"
+  "glob@14.0.6>minimatch": "11.0.10"
 
   # December 2026 development security remediation
-  "@typescript-eslint/typescript-estree@8.74.0>minimatch": "11.0.8"
+  "@typescript-eslint/typescript-estree@8.74.0>minimatch": "11.0.10"
   "terser-webpack-plugin@5.6.1>terser": "5.51.3"
 
   # Backend testing toolchain security remediation
   "babel-plugin-istanbul@8.0.0>test-exclude": "8.0.0"
   "@jest/reporters@30.5.2>glob": "14.0.6"
   "test-exclude@8.0.0>glob": "14.0.6"
-  "test-exclude@8.0.0>minimatch": "11.0.8"
+  "test-exclude@8.0.0>minimatch": "11.0.10"
 
   # Jest configuration security remediation
   "jest-config@30.5.2>glob": "14.0.6"
