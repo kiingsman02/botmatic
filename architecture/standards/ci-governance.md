@@ -44,7 +44,15 @@ single-founder engineering stage.
 
 Coverage measurements apply only to instrumented source code.
 
-Branch protection enforcement acceptance remains in progress.
+Branch protection enforcement verification was completed
+on 2026-12-06 for the protected engineering baseline.
+
+Verification pull request #1 was closed without merging.
+The temporary verification branch was restored to the
+same tracked tree as the protected engineering baseline.
+
+Canonical branch transition and destination protection
+verification remain pending under Phase R2.
 
 The legacy main branch is outside the current ruleset scope.
 
