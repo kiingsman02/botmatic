@@ -97,8 +97,9 @@ Failure artifacts may be retained by CI for diagnostics.
 - Mobile browser compatibility is not yet validated.
 - Authentication and tenant isolation tests are pending.
 - Current coverage reflects the small foundation codebase.
-- CI enforcement is established for the protected engineering baseline.
-- Canonical default-branch protection verification remains pending under Phase R2.
+- CI enforcement is established for protected main and engineering/quality-gates.
+- Canonical default-branch protection was verified on 2026-12-06.
+- Formal R2 acceptance remains subject to protected documentation integration and final verification.
 - Dependency audits do not establish application security.
 
 ## Review Policy
