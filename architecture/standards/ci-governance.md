@@ -3,6 +3,7 @@
 ## Status
 
 Initial engineering standard established on 2026-12-05.
+Canonical branch governance verified on 2026-12-06.
 
 ## Purpose
 
@@ -11,12 +12,13 @@ automated verification and controlled repository changes.
 
 ## Mandatory controls
 
-- Changes to the protected engineering branch require a pull request.
+- Changes to protected main and engineering/quality-gates require a pull request.
 - The Engineering Quality Gates status check must pass.
 - Pull request branches must be up to date before merging.
 - Review conversations must be resolved before merging.
 - Force pushes and branch deletions are restricted.
-- The governance ruleset has no configured bypass actors.
+- The engineering governance ruleset has no configured bypass actors.
+- Archive preservation governance restricts updates, deletion and non-fast-forward changes to `archive/**`.
 
 ## Required automated verification
 
@@ -33,9 +35,26 @@ automated verification and controlled repository changes.
 
 ## Verification evidence
 
-- GitHub ruleset: 28811890.
+- Engineering governance ruleset: 28811890.
+- Archive preservation ruleset: 28872594.
 - Successful recovery workflow: 47509495040.
-- Branch protection verification pull request: 1.
+- Historical engineering protection verification: PR #1.
+- Canonical main CI: 47664690677.
+- Canonical negative CI probe: 47665588507.
+- Canonical positive CI control: 47665883216.
+- Canonical governance verification: PR #4.
+- Verification cleanup CI: 47667056300.
+
+Canonical governance verification demonstrated that a failed required
+CI check produces a blocked merge state. An unresolved review
+conversation also produced a blocked merge state while both
+CI executions remained successful.
+
+Both verification pull requests were closed without merging.
+Temporary probes were removed through normal cleanup commits.
+
+See the [canonical branch transition record](../records/canonical-branch-transition.md)
+for detailed transition evidence.
 
 ## Current limitations
 
@@ -51,10 +70,20 @@ Verification pull request #1 was closed without merging.
 The temporary verification branch was restored to the
 same tracked tree as the protected engineering baseline.
 
-Canonical branch transition and destination protection
-verification remain pending under Phase R2.
+Canonical main protection and technical transition verification
+were completed on 2026-12-06.
 
-The legacy main branch is outside the current ruleset scope.
+Formal R2 acceptance remains subject to protected documentation
+integration and final verification.
+
+The former legacy main is preserved under archive/legacy-main
+and protected by archive preservation governance.
+
+Enforcement evidence is based on observed merge states,
+not attempted prohibited merges.
+
+The pinned pnpm setup action has a deprecated runtime declaration
+that requires maintenance before production authorization.
 
 ## Review policy
 
