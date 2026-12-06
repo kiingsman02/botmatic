@@ -186,6 +186,31 @@ Architectural changes should normally be accompanied by:
 
 ---
 
+## Canonical Platform Architecture
+
+The founder-approved canonical architecture is recorded in
+[ADR-003](decisions/ADR-003-canonical-platform-architecture.md).
+
+The reconciliation decision register contains 30 approved
+architectural decisions dated 2026-12-06.
+
+### Supporting Standards
+
+- [Database migration governance](standards/database-migration-governance.md)
+- [Identity and authentication](standards/identity-and-authentication.md)
+- [Authorization and tenant isolation](standards/authorization-and-tenant-isolation.md)
+
+### Reconciliation Records
+
+- [Canonical branch transition](records/canonical-branch-transition.md)
+- [Platform reconciliation roadmap](records/platform-reconciliation-roadmap.md)
+
+These documents define approved architectural requirements.
+They do not establish that the corresponding application
+functionality has already been implemented.
+
+---
+
 ## Status
 
 **Architecture Version:** 1.0
