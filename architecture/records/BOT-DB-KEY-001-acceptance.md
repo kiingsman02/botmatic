@@ -1,0 +1,78 @@
+# KEY-001 provisional acceptance register
+
+## Status
+
+72 master gates, all pending new acceptance. Twelve families of six: history, physical, privileges, crypto, lifecycle, admin, temporal, concurrency, trust, binding, operations, consolidated. Prior evidence may support prerequisites only after reconciliation. Not a verified replacement of historical gates.
+
+- KAC-01: Historical manifests
+- KAC-02: Repository/container identity
+- KAC-03: Authorized target
+- KAC-04: Roles memberships ACLs
+- KAC-05: Legacy policies functions fixtures
+- KAC-06: Source recovery E/F guards
+- KAC-07: Four relations 40 columns
+- KAC-08: Ownership types nullability
+- KAC-09: Six FKs
+- KAC-10: PK unique partial unique
+- KAC-11: Index inventory
+- KAC-12: Malformed structural states
+- KAC-13: PUBLIC denial
+- KAC-14: Tenant direct access denial
+- KAC-15: Issuer material denial
+- KAC-16: Verifier issue/material denial
+- KAC-17: Admin raw denial
+- KAC-18: Function ACL escalation
+- KAC-19: 32-byte generation
+- KAC-20: HMAC vectors
+- KAC-21: Algorithm rejection
+- KAC-22: Tag comparison
+- KAC-23: No signing oracle
+- KAC-24: Output restrictions
+- KAC-25: STAGED creation
+- KAC-26: Activation
+- KAC-27: Atomic rotation
+- KAC-28: Retirement revocation
+- KAC-29: Logical destruction
+- KAC-30: Illegal transitions
+- KAC-31: Ledger constraints
+- KAC-32: Canonical fingerprint
+- KAC-33: Exact replay
+- KAC-34: Conflicting replay
+- KAC-35: Rollback unknown commit
+- KAC-36: Event revision ledger atomicity
+- KAC-37: Lifetime future skew
+- KAC-38: Strict expiry
+- KAC-39: Activation issuance deadlines
+- KAC-40: Retirement overlap
+- KAC-41: Timestamp precision finite values
+- KAC-42: Clock disposal immutable deadlines
+- KAC-43: Lock namespace derivation compatibility
+- KAC-44: Concurrent activation rotation
+- KAC-45: Concurrent request uniqueness
+- KAC-46: Fresh snapshot
+- KAC-47: Revocation destruction ordering
+- KAC-48: Deadlock collision savepoint
+- KAC-49: Independent deployment identity
+- KAC-50: Manifest authentication
+- KAC-51: Trust freshness expiry
+- KAC-52: Restore clone denial
+- KAC-53: Trust reinitialization
+- KAC-54: Suspension escalation
+- KAC-55: Broker ownership
+- KAC-56: PID full xid
+- KAC-57: Committed reservation visibility
+- KAC-58: Reservation uniqueness savepoint
+- KAC-59: Context replacement denial
+- KAC-60: Binding cleanup pool
+- KAC-61: Isolation
+- KAC-62: Lock statement timeout
+- KAC-63: Idle total timeout
+- KAC-64: Timeout tampering
+- KAC-65: Live authorization
+- KAC-66: Retries monitoring
+- KAC-67: No intentional secret exposure
+- KAC-68: Direct mutation denial
+- KAC-69: Post-experiment integrity
+- KAC-70: Historical traceability
+- KAC-71: Evidence seal
+- KAC-72: Limitations production restrictions
